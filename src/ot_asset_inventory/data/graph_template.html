@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OT asset inventory - communication map</title>
+<style>
+  :root { --bg:#0f1419; --panel:#161c23; --text:#d8dee9; --muted:#8a97a8; --line:#2a333d; --accent:#4fb3d9; --risk:#e5534b; }
+  @media (prefers-color-scheme: light) {
+    :root { --bg:#f6f8fa; --panel:#ffffff; --text:#1f2328; --muted:#59636e; --line:#d0d7de; --accent:#0969da; --risk:#cf222e; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; font:14px/1.4 system-ui, -apple-system, Segoe UI, sans-serif; background:var(--bg); color:var(--text); display:flex; height:100vh; }
+  #main { flex:1; position:relative; overflow:hidden; }
+  svg { width:100%; height:100%; display:block; cursor:grab; }
+  aside { width:360px; background:var(--panel); border-left:1px solid var(--line); padding:16px; overflow:auto; }
+  h1 { font-size:16px; margin:0 0 4px; }
+  .muted { color:var(--muted); font-size:12px; }
+  .band-label { fill:var(--muted); font-size:12px; font-weight:600; }
+  .band { fill:none; stroke:var(--line); stroke-dasharray:4 4; }
+  .link { stroke:var(--muted); stroke-opacity:.55; fill:none; }
+  .link.risky { stroke:var(--risk); stroke-opacity:.9; stroke-dasharray:6 3; }
+  .node circle { stroke:var(--bg); stroke-width:2; cursor:pointer; }
+  .node text { fill:var(--text); font-size:11px; pointer-events:none; }
+  .node.sel circle { stroke:var(--accent); stroke-width:3; }
+  .edge-label { fill:var(--muted); font-size:10px; }
+  table { width:100%; border-collapse:collapse; font-size:12px; }
+  td { padding:3px 4px; border-bottom:1px solid var(--line); vertical-align:top; word-break:break-word; }
+  td:first-child { color:var(--muted); width:38%; }
+  .legend span { display:inline-flex; align-items:center; gap:6px; margin:2px 10px 2px 0; font-size:12px; }
+  .legend i { width:10px; height:10px; border-radius:50%; display:inline-block; }
+  .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:12px 0; }
+  .stat { background:var(--bg); border:1px solid var(--line); border-radius:6px; padding:8px; }
+  .stat b { display:block; font-size:18px; }
+  input { width:100%; padding:6px 8px; border-radius:6px; border:1px solid var(--line); background:var(--bg); color:var(--text); margin:8px 0; }
+</style>
+</head>
+<body>
+<div id="main"><svg id="svg"></svg></div>
+<aside>
+  <h1>OT communication map</h1>
+  <div class="muted" id="src"></div>
+  <div class="stats" id="stats"></div>
+  <input id="q" placeholder="Filter by IP, vendor, role, protocol..." aria-label="Filter">
+  <div class="legend" id="legend"></div>
+  <p class="muted">Red dashed edges carry write, program or control operations. Drag to pan, scroll to zoom, click a node for details. Purdue levels are inferred from behaviour.</p>
+  <div id="details"><p class="muted">Select an asset.</p></div>
+</aside>
+<script>
+const DATA = /*__DATA__*/null;
+const COLORS = {
+  "PLC / controller":"#e8a33d", "RTU / outstation":"#d9822b", "BMS controller":"#b58df0",
+  "Field I/O device":"#a0a76b", "Engineering workstation":"#e5534b", "HMI / SCADA client":"#4fb3d9",
+  "SCADA master":"#3b8eea", "OPC UA server (SCADA / historian / gateway)":"#57ab5a",
+  "OPC UA client":"#7cc67f", "OT client":"#8a97a8", "unknown":"#6e7781"
+};
+const ALL_LEVELS = ["L3", "L2", "L1", "L0", "?"];
+const svgNS = "http://www.w3.org/2000/svg";
+const svg = document.getElementById("svg");
+const el = (t, a={}, p) => { const e=document.createElementNS(svgNS,t); for (const k in a) e.setAttribute(k,a[k]); if (p) p.appendChild(e); return e; };
+const g = DATA.graph;
+const levelOf = n => (n.level || "?").slice(0, 2);
+const LEVELS = ALL_LEVELS.filter(lv => g.nodes.some(n => levelOf(n) === lv));
+document.getElementById("src").textContent = `${DATA.source || "capture"} - v${DATA.version}`;
+const s = DATA.summary;
+document.getElementById("stats").innerHTML =
+  `<div class="stat"><b>${s.assets}</b>assets</div><div class="stat"><b>${s.connections}</b>connections</div><div class="stat"><b>${s.ot_packets}</b>OT packets</div>`;
+const roles = [...new Set(g.nodes.map(n => n.role))];
+document.getElementById("legend").innerHTML = roles.map(r => `<span><i style="background:${COLORS[r]||"#999"}"></i>${r}</span>`).join("");
+
+const W = () => svg.clientWidth, H = () => svg.clientHeight;
+const bandY = lv => { const i = LEVELS.indexOf(lv); return (i < 0 ? 4 : i) * (H() / LEVELS.length) + H() / LEVELS.length / 2; };
+const byId = {};
+LEVELS.forEach(lv => {
+  const row = g.nodes.filter(n => levelOf(n) === lv);
+  row.forEach((n, i) => { n.x = W() * (i + 1) / (row.length + 1); n.y = bandY(lv); n.vx = 0; n.vy = 0; byId[n.id] = n; });
+});
+g.links.forEach(l => { l.s = byId[l.source]; l.t = byId[l.target]; });
+
+const root = el("g", {}, svg);
+const bands = el("g", {}, root), linkG = el("g", {}, root), nodeG = el("g", {}, root);
+LEVELS.forEach((lv, i) => {
+  const h = H() / LEVELS.length;
+  el("rect", {class:"band", x:-5000, y:i*h, width:10000, height:h}, bands);
+  el("text", {class:"band-label", x:12, y:i*h+18}, bands).textContent = lv === "?" ? "Unclassified" : `Purdue ${lv}`;
+});
+const defs = el("defs", {}, svg);
+const marker = el("marker", {id:"arrow", viewBox:"0 0 10 10", refX:20, refY:5, markerWidth:6, markerHeight:6, orient:"auto-start-reverse"}, defs);
+el("path", {d:"M0,0L10,5L0,10z", fill:"currentColor", style:"color:var(--muted)"}, marker);
+
+g.links.forEach(l => {
+  l.path = el("line", {class:"link" + (l.risky ? " risky" : ""), "stroke-width": Math.min(1 + Math.log10(l.packets + 1) * 1.5, 6), "marker-end":"url(#arrow)"}, linkG);
+  const title = el("title", {}, l.path); title.textContent = `${l.source} -> ${l.target} ${l.protocol} (${l.packets} pkts) ${JSON.stringify(l.operations)}`;
+  l.label = el("text", {class:"edge-label"}, linkG); l.label.textContent = l.protocol;
+});
+g.nodes.forEach(n => {
+  n.g = el("g", {class:"node"}, nodeG);
+  el("circle", {r: 9, fill: COLORS[n.role] || "#999"}, n.g);
+  const t = el("text", {x: 13, y: 4}, n.g); t.textContent = n.label === n.id ? n.id : `${n.label} (${n.id})`;
+  n.g.addEventListener("click", ev => { ev.stopPropagation(); select(n); });
+});
+
+function tick() {
+  const k = 0.02;
+  for (const a of g.nodes) {
+    for (const b of g.nodes) {
+      if (a === b) continue;
+      let dx = a.x - b.x, dy = a.y - b.y, d2 = dx*dx + dy*dy + 0.01;
+      if (d2 < 90000) { const f = 1200 / d2; a.vx += dx * f; a.vy += dy * f * .2; }
+    }
+  }
+  for (const l of g.links) {
+    const dx = l.t.x - l.s.x, f = dx * k * 0.15;
+    l.s.vx += f; l.t.vx -= f;
+  }
+  for (const n of g.nodes) {
+    n.vx += (W()/2 - n.x) * 0.002;
+    n.vy += (bandY(levelOf(n)) - n.y) * 0.08;
+    n.vx *= .8; n.vy *= .8; n.x = Math.max(60, Math.min(W() - 220, n.x + n.vx)); n.y += n.vy;
+  }
+}
+function draw() {
+  for (const l of g.links) {
+    l.path.setAttribute("x1", l.s.x); l.path.setAttribute("y1", l.s.y);
+    l.path.setAttribute("x2", l.t.x); l.path.setAttribute("y2", l.t.y);
+    l.label.setAttribute("x", (l.s.x + l.t.x)/2 + 4); l.label.setAttribute("y", (l.s.y + l.t.y)/2 - 4);
+  }
+  for (const n of g.nodes) n.g.setAttribute("transform", `translate(${n.x},${n.y})`);
+}
+let steps = 0;
+(function loop() { tick(); draw(); if (++steps < 300) requestAnimationFrame(loop); })();
+
+let view = {x:0, y:0, k:1};
+const apply = () => root.setAttribute("transform", `translate(${view.x},${view.y}) scale(${view.k})`);
+svg.addEventListener("wheel", e => { e.preventDefault(); const f = e.deltaY < 0 ? 1.1 : 0.9; view.x = e.offsetX - (e.offsetX - view.x) * f; view.y = e.offsetY - (e.offsetY - view.y) * f; view.k *= f; apply(); }, {passive:false});
+let drag = null;
+svg.addEventListener("mousedown", e => drag = {x: e.clientX - view.x, y: e.clientY - view.y});
+window.addEventListener("mousemove", e => { if (drag) { view.x = e.clientX - drag.x; view.y = e.clientY - drag.y; apply(); } });
+window.addEventListener("mouseup", () => drag = null);
+svg.addEventListener("click", () => select(null));
+
+function esc(v) { return String(v).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+function fmt(v) { return Array.isArray(v) ? v.join(", ") : (typeof v === "object" ? Object.entries(v).map(([k,x]) => `${k}: ${Array.isArray(x)?x.join(", "):x}`).join("<br>") : esc(v)); }
+function select(n) {
+  g.nodes.forEach(m => m.g.classList.toggle("sel", m === n));
+  const d = document.getElementById("details");
+  if (!n) { d.innerHTML = '<p class="muted">Select an asset.</p>'; return; }
+  const peers = g.links.filter(l => l.source === n.id || l.target === n.id)
+    .map(l => `<tr><td>${l.source === n.id ? "to" : "from"} ${esc(l.source === n.id ? l.target : l.source)}</td><td>${esc(l.protocol)} - ${l.packets} pkts${l.risky ? " - <b style='color:var(--risk)'>write/program/control</b>" : ""}</td></tr>`).join("");
+  d.innerHTML = `<h1>${esc(n.label)}</h1><table>${Object.entries(n.details).map(([k,v]) => `<tr><td>${esc(k)}</td><td>${fmt(v)}</td></tr>`).join("")}</table><h1 style="margin-top:12px">Connections</h1><table>${peers}</table>`;
+}
+document.getElementById("q").addEventListener("input", e => {
+  const q = e.target.value.toLowerCase();
+  g.nodes.forEach(n => n.g.style.opacity = !q || JSON.stringify(n.details).toLowerCase().includes(q) ? 1 : .15);
+});
+</script>
+</body>
+</html>

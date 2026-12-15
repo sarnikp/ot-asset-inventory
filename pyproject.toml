@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ot-asset-inventory"
+dynamic = ["version"]
+description = "Passive OT/ICS asset inventory from PCAPs or live traffic (Modbus, DNP3, S7, EtherNet/IP, BACnet, OPC UA, PROFINET, IEC-104)"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Patryk" }]
+keywords = ["ics", "ot", "scada", "asset-inventory", "pcap", "modbus", "dnp3", "s7comm", "ethernet-ip", "bacnet", "opc-ua"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Topic :: Security",
+  "Topic :: System :: Networking :: Monitoring",
+  "License :: OSI Approved :: MIT License",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+ot-inventory = "ot_asset_inventory.cli:main"
+
+[tool.setuptools.dynamic]
+version = { attr = "ot_asset_inventory.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+ot_asset_inventory = ["data/*.json", "data/*.html"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

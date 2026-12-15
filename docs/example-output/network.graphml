@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns">
+<key id="label" for="node" attr.name="label" attr.type="string"/>
+<key id="role" for="node" attr.name="role" attr.type="string"/>
+<key id="vendor" for="node" attr.name="vendor" attr.type="string"/>
+<key id="level" for="node" attr.name="purdue_level" attr.type="string"/>
+<key id="protocol" for="edge" attr.name="protocol" attr.type="string"/>
+<key id="packets" for="edge" attr.name="packets" attr.type="int"/>
+<key id="risky" for="edge" attr.name="write_or_program" attr.type="boolean"/>
+<graph id="ot" edgedefault="directed">
+<node id="10.10.20.10"><data key="label">10.10.20.10</data><data key="role">HMI / SCADA client</data><data key="vendor"></data><data key="level">L2 (inferred)</data></node>
+<node id="10.10.20.20"><data key="label">10.10.20.20</data><data key="role">Engineering workstation</data><data key="vendor"></data><data key="level">L2 (inferred)</data></node>
+<node id="10.10.20.30"><data key="label">10.10.20.30</data><data key="role">SCADA master</data><data key="vendor"></data><data key="level">L2 (inferred)</data></node>
+<node id="10.10.30.10"><data key="label">PLC_INTAKE</data><data key="role">PLC / controller</data><data key="vendor">Siemens</data><data key="level">L1 (inferred)</data></node>
+<node id="10.10.30.11"><data key="label">et200sp-intake-1</data><data key="role">Field I/O device</data><data key="vendor">Siemens AG</data><data key="level">L0 (inferred)</data></node>
+<node id="10.10.30.20"><data key="label">BMX P34 2020</data><data key="role">PLC / controller</data><data key="vendor">Schneider Electric</data><data key="level">L1 (inferred)</data></node>
+<node id="10.10.30.30"><data key="label">1769-L33ER/A LOGIX5333ER</data><data key="role">PLC / controller</data><data key="vendor">Rockwell Automation/Allen-Bradley</data><data key="level">L1 (inferred)</data></node>
+<node id="10.10.40.5"><data key="label">10.10.40.5</data><data key="role">RTU / outstation</data><data key="vendor"></data><data key="level">L1 (inferred)</data></node>
+<node id="10.10.40.6"><data key="label">10.10.40.6</data><data key="role">RTU / outstation</data><data key="vendor"></data><data key="level">L1 (inferred)</data></node>
+<node id="10.10.50.10"><data key="label">NAE-CHILLER-PLANT</data><data key="role">BMS controller</data><data key="vendor">Johnson Controls</data><data key="level">L1 (inferred)</data></node>
+<node id="10.10.50.100"><data key="label">10.10.50.100</data><data key="role">HMI / SCADA client</data><data key="vendor"></data><data key="level">L2 (inferred)</data></node>
+<node id="10.10.60.10"><data key="label">Riverside UA Gateway</data><data key="role">OPC UA server (SCADA / historian / gateway)</data><data key="vendor"></data><data key="level">L3 (inferred)</data></node>
+<node id="10.10.60.20"><data key="label">Riverside Historian Collector</data><data key="role">OPC UA client</data><data key="vendor"></data><data key="level">L3 (inferred)</data></node>
+<edge id="e0" source="10.10.20.10" target="10.10.30.20"><data key="protocol">modbus</data><data key="packets">21</data><data key="risky">true</data></edge>
+<edge id="e1" source="10.10.20.10" target="10.10.30.10"><data key="protocol">s7comm</data><data key="packets">19</data><data key="risky">false</data></edge>
+<edge id="e2" source="10.10.60.20" target="10.10.60.10"><data key="protocol">opcua</data><data key="packets">19</data><data key="risky">false</data></edge>
+<edge id="e3" source="10.10.20.10" target="10.10.30.30"><data key="protocol">enip</data><data key="packets">18</data><data key="risky">true</data></edge>
+<edge id="e4" source="10.10.20.20" target="10.10.30.10"><data key="protocol">s7comm</data><data key="packets">15</data><data key="risky">true</data></edge>
+<edge id="e5" source="10.10.20.30" target="10.10.40.5"><data key="protocol">dnp3</data><data key="packets">14</data><data key="risky">true</data></edge>
+<edge id="e6" source="10.10.20.30" target="10.10.40.6"><data key="protocol">iec104</data><data key="packets">12</data><data key="risky">true</data></edge>
+<edge id="e7" source="10.10.20.20" target="10.10.30.20"><data key="protocol">modbus</data><data key="packets">7</data><data key="risky">true</data></edge>
+<edge id="e8" source="10.10.50.100" target="10.10.50.10"><data key="protocol">bacnet</data><data key="packets">6</data><data key="risky">true</data></edge>
+</graph>
+</graphml>

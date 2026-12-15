@@ -1,0 +1,1122 @@
+{
+  "tool": "ot-asset-inventory",
+  "version": "0.1.0",
+  "generated": "2026-12-15T14:25:45+00:00",
+  "source": "riverside_plant.pcap",
+  "summary": {
+    "packets": 150,
+    "decoded": 150,
+    "ot_packets": 138,
+    "assets": 13,
+    "connections": 11,
+    "first_seen": "2025-12-15T12:00:00.010000+00:00",
+    "last_seen": "2025-12-15T12:00:01.481998+00:00"
+  },
+  "assets": [
+    {
+      "asset_id": "10.10.20.10",
+      "ip": "10.10.20.10",
+      "macs": [
+        "02:00:00:20:00:10"
+      ],
+      "mac_vendor": null,
+      "vlans": [],
+      "role": "HMI / SCADA client",
+      "role_reason": "polls controllers over enip, modbus, s7comm",
+      "purdue_level": "L2 (inferred)",
+      "vendor": null,
+      "model": null,
+      "product_name": null,
+      "part_number": null,
+      "product_code": null,
+      "device_type": null,
+      "firmware": null,
+      "hardware_version": null,
+      "serial_number": null,
+      "name": null,
+      "plant_id": null,
+      "location": null,
+      "application_uri": null,
+      "identity_confidence": "none",
+      "os_guess": "Windows (initial TTL 128)",
+      "protocols_served": [],
+      "protocols_used": [
+        "enip",
+        "modbus",
+        "s7comm"
+      ],
+      "protocol_addresses": {
+        "s7_connection_type": [
+          "OP"
+        ]
+      },
+      "operations_sent": {
+        "diagnostic": 1,
+        "discovery": 1,
+        "other": 1,
+        "read": 15,
+        "write": 2
+      },
+      "tags": [],
+      "first_seen": "2025-12-15T12:00:00.010000+00:00",
+      "last_seen": "2025-12-15T12:00:00.799999+00:00",
+      "packets": 31,
+      "bytes": 681,
+      "evidence": []
+    },
+    {
+      "asset_id": "10.10.20.20",
+      "ip": "10.10.20.20",
+      "macs": [
+        "02:00:00:20:00:20"
+      ],
+      "mac_vendor": null,
+      "vlans": [],
+      "role": "Engineering workstation",
+      "role_reason": "sends programming / configuration requests (s7, umas)",
+      "purdue_level": "L2 (inferred)",
+      "vendor": null,
+      "model": null,
+      "product_name": null,
+      "part_number": null,
+      "product_code": null,
+      "device_type": null,
+      "firmware": null,
+      "hardware_version": null,
+      "serial_number": null,
+      "name": null,
+      "plant_id": null,
+      "location": null,
+      "application_uri": null,
+      "identity_confidence": "none",
+      "os_guess": "Windows (initial TTL 128)",
+      "protocols_served": [],
+      "protocols_used": [
+        "modbus",
+        "s7comm"
+      ],
+      "protocol_addresses": {
+        "s7_connection_type": [
+          "PG"
+        ]
+      },
+      "operations_sent": {
+        "diagnostic": 2,
+        "other": 1,
+        "program": 2
+      },
+      "tags": [
+        "engineering-protocol:s7",
+        "engineering-protocol:umas"
+      ],
+      "first_seen": "2025-12-15T12:00:00.220000+00:00",
+      "last_seen": "2025-12-15T12:00:00.609999+00:00",
+      "packets": 12,
+      "bytes": 158,
+      "evidence": []
+    },
+    {
+      "asset_id": "10.10.20.30",
+      "ip": "10.10.20.30",
+      "macs": [
+        "02:00:00:20:00:30"
+      ],
+      "mac_vendor": null,
+      "vlans": [],
+      "role": "SCADA master",
+      "role_reason": "polls outstations (DNP3 / IEC-104)",
+      "purdue_level": "L2 (inferred)",
+      "vendor": null,
+      "model": null,
+      "product_name": null,
+      "part_number": null,
+      "product_code": null,
+      "device_type": null,
+      "firmware": null,
+      "hardware_version": null,
+      "serial_number": null,
+      "name": null,
+      "plant_id": null,
+      "location": null,
+      "application_uri": null,
+      "identity_confidence": "none",
+      "os_guess": "Linux / embedded (initial TTL 64)",
+      "protocols_served": [],
+      "protocols_used": [
+        "dnp3",
+        "iec104"
+      ],
+      "protocol_addresses": {
+        "dnp3_master": [
+          "1"
+        ]
+      },
+      "operations_sent": {
+        "control": 2,
+        "read": 4
+      },
+      "tags": [
+        "dnp3-master",
+        "iec104-controlling-station"
+      ],
+      "first_seen": "2025-12-15T12:00:00.819999+00:00",
+      "last_seen": "2025-12-15T12:00:01.059999+00:00",
+      "packets": 13,
+      "bytes": 154,
+      "evidence": []
+    },
+    {
+      "asset_id": "10.10.30.10",
+      "ip": "10.10.30.10",
+      "macs": [
+        "00:1b:1b:30:00:10"
+      ],
+      "mac_vendor": "Siemens AG",
+      "vlans": [],
+      "role": "PLC / controller",
+      "role_reason": "answers s7comm",
+      "purdue_level": "L1 (inferred)",
+      "vendor": "Siemens",
+      "model": "CPU 315-2 PN/DP",
+      "product_name": "CPU 315-2 PN/DP",
+      "part_number": "6ES7 315-2EH14-0AB0",
+      "product_code": null,
+      "device_type": null,
+      "firmware": "V3.2.6",
+      "hardware_version": "4",
+      "serial_number": "S C-X4U421302009",
+      "name": "PLC_INTAKE",
+      "plant_id": "RIVERSIDE-WTP",
+      "location": "Intake pump house",
+      "application_uri": null,
+      "identity_confidence": "high",
+      "os_guess": "embedded (initial TTL 32)",
+      "protocols_served": [
+        "s7comm"
+      ],
+      "protocols_used": [],
+      "protocol_addresses": {
+        "s7_rack_slot": [
+          "0/2"
+        ]
+      },
+      "operations_sent": {
+        "discovery": 1
+      },
+      "tags": [
+        "profinet-dcp-identify-sender"
+      ],
+      "first_seen": "2025-12-15T12:00:00.300000+00:00",
+      "last_seen": "2025-12-15T12:00:00.619999+00:00",
+      "packets": 16,
+      "bytes": 727,
+      "evidence": [
+        {
+          "field": "part_number",
+          "value": "6ES7 315-2EH14-0AB0",
+          "source": "s7:szl-0x0011",
+          "confidence": "high",
+          "ts": 1765800000.559999
+        },
+        {
+          "field": "vendor",
+          "value": "Siemens",
+          "source": "s7:szl-0x0011",
+          "confidence": "high",
+          "ts": 1765800000.559999
+        },
+        {
+          "field": "hardware_version",
+          "value": "4",
+          "source": "s7:szl-0x0011",
+          "confidence": "high",
+          "ts": 1765800000.559999
+        },
+        {
+          "field": "firmware",
+          "value": "V3.2.6",
+          "source": "s7:szl-0x0011",
+          "confidence": "high",
+          "ts": 1765800000.559999
+        },
+        {
+          "field": "name",
+          "value": "PLC_INTAKE",
+          "source": "s7:szl-0x001c",
+          "confidence": "high",
+          "ts": 1765800000.579999
+        },
+        {
+          "field": "model",
+          "value": "CPU 315-2 PN/DP",
+          "source": "s7:szl-0x001c",
+          "confidence": "high",
+          "ts": 1765800000.579999
+        },
+        {
+          "field": "vendor",
+          "value": "Siemens",
+          "source": "s7:szl-0x001c",
+          "confidence": "high",
+          "ts": 1765800000.579999
+        },
+        {
+          "field": "plant_id",
+          "value": "RIVERSIDE-WTP",
+          "source": "s7:szl-0x001c",
+          "confidence": "high",
+          "ts": 1765800000.579999
+        },
+        {
+          "field": "serial_number",
+          "value": "S C-X4U421302009",
+          "source": "s7:szl-0x001c",
+          "confidence": "high",
+          "ts": 1765800000.579999
+        },
+        {
+          "field": "product_name",
+          "value": "CPU 315-2 PN/DP",
+          "source": "s7:szl-0x001c",
+          "confidence": "high",
+          "ts": 1765800000.579999
+        },
+        {
+          "field": "location",
+          "value": "Intake pump house",
+          "source": "s7:szl-0x001c",
+          "confidence": "high",
+          "ts": 1765800000.579999
+        }
+      ]
+    },
+    {
+      "asset_id": "10.10.30.11",
+      "ip": "10.10.30.11",
+      "macs": [
+        "00:1b:1b:30:00:11"
+      ],
+      "mac_vendor": "Siemens AG",
+      "vlans": [],
+      "role": "Field I/O device",
+      "role_reason": "PROFINET IO-Device",
+      "purdue_level": "L0 (inferred)",
+      "vendor": "Siemens AG",
+      "model": "ET200SP",
+      "product_name": null,
+      "part_number": null,
+      "product_code": "0x002a:0x0313",
+      "device_type": "IO-Device",
+      "firmware": null,
+      "hardware_version": null,
+      "serial_number": null,
+      "name": "et200sp-intake-1",
+      "plant_id": null,
+      "location": null,
+      "application_uri": null,
+      "identity_confidence": "high",
+      "os_guess": null,
+      "protocols_served": [
+        "profinet-dcp"
+      ],
+      "protocols_used": [],
+      "protocol_addresses": {},
+      "operations_sent": {},
+      "tags": [
+        "profinet-device",
+        "profinet-rt"
+      ],
+      "first_seen": null,
+      "last_seen": null,
+      "packets": 0,
+      "bytes": 0,
+      "evidence": [
+        {
+          "field": "model",
+          "value": "ET200SP",
+          "source": "profinet:dcp-identify",
+          "confidence": "high",
+          "ts": 1765800001.359999
+        },
+        {
+          "field": "name",
+          "value": "et200sp-intake-1",
+          "source": "profinet:dcp-identify",
+          "confidence": "high",
+          "ts": 1765800001.359999
+        },
+        {
+          "field": "vendor",
+          "value": "Siemens AG",
+          "source": "profinet:dcp-identify",
+          "confidence": "high",
+          "ts": 1765800001.359999
+        },
+        {
+          "field": "product_code",
+          "value": "0x002a:0x0313",
+          "source": "profinet:dcp-identify",
+          "confidence": "high",
+          "ts": 1765800001.359999
+        },
+        {
+          "field": "device_type",
+          "value": "IO-Device",
+          "source": "profinet:dcp-identify",
+          "confidence": "high",
+          "ts": 1765800001.359999
+        }
+      ]
+    },
+    {
+      "asset_id": "10.10.30.20",
+      "ip": "10.10.30.20",
+      "macs": [
+        "00:80:f4:30:00:20"
+      ],
+      "mac_vendor": "Telemecanique Electrique",
+      "vlans": [],
+      "role": "PLC / controller",
+      "role_reason": "answers modbus",
+      "purdue_level": "L1 (inferred)",
+      "vendor": "Schneider Electric",
+      "model": "BMX P34 2020",
+      "product_name": "Modicon M340",
+      "part_number": null,
+      "product_code": "BMX P34 2020",
+      "device_type": null,
+      "firmware": "v3.10",
+      "hardware_version": null,
+      "serial_number": null,
+      "name": null,
+      "plant_id": null,
+      "location": null,
+      "application_uri": null,
+      "identity_confidence": "high",
+      "os_guess": "Linux / embedded (initial TTL 64)",
+      "protocols_served": [
+        "modbus"
+      ],
+      "protocols_used": [],
+      "protocol_addresses": {
+        "modbus_unit": [
+          "0",
+          "1",
+          "255"
+        ]
+      },
+      "operations_sent": {},
+      "tags": [],
+      "first_seen": "2025-12-15T12:00:00.020000+00:00",
+      "last_seen": "2025-12-15T12:00:00.280000+00:00",
+      "packets": 13,
+      "bytes": 299,
+      "evidence": [
+        {
+          "field": "vendor",
+          "value": "Schneider Electric",
+          "source": "modbus:device-id",
+          "confidence": "high",
+          "ts": 1765800000.05
+        },
+        {
+          "field": "product_code",
+          "value": "BMX P34 2020",
+          "source": "modbus:device-id",
+          "confidence": "high",
+          "ts": 1765800000.05
+        },
+        {
+          "field": "firmware",
+          "value": "v3.10",
+          "source": "modbus:device-id",
+          "confidence": "high",
+          "ts": 1765800000.05
+        },
+        {
+          "field": "vendor_url",
+          "value": "www.se.com",
+          "source": "modbus:device-id",
+          "confidence": "high",
+          "ts": 1765800000.05
+        },
+        {
+          "field": "product_name",
+          "value": "Modicon M340",
+          "source": "modbus:device-id",
+          "confidence": "high",
+          "ts": 1765800000.05
+        },
+        {
+          "field": "model",
+          "value": "BMX P34 2020",
+          "source": "modbus:device-id",
+          "confidence": "high",
+          "ts": 1765800000.05
+        }
+      ]
+    },
+    {
+      "asset_id": "10.10.30.30",
+      "ip": "10.10.30.30",
+      "macs": [
+        "00:1d:9c:30:00:30"
+      ],
+      "mac_vendor": "Rockwell Automation",
+      "vlans": [],
+      "role": "PLC / controller",
+      "role_reason": "answers enip",
+      "purdue_level": "L1 (inferred)",
+      "vendor": "Rockwell Automation/Allen-Bradley",
+      "model": "1769-L33ER/A LOGIX5333ER",
+      "product_name": "1769-L33ER/A LOGIX5333ER",
+      "part_number": null,
+      "product_code": "108",
+      "device_type": "Programmable Logic Controller",
+      "firmware": "32.011",
+      "hardware_version": null,
+      "serial_number": "0x60a1b2c3",
+      "name": null,
+      "plant_id": null,
+      "location": null,
+      "application_uri": null,
+      "identity_confidence": "high",
+      "os_guess": "Linux / embedded (initial TTL 64)",
+      "protocols_served": [
+        "enip"
+      ],
+      "protocols_used": [],
+      "protocol_addresses": {},
+      "operations_sent": {},
+      "tags": [],
+      "first_seen": "2025-12-15T12:00:00.639999+00:00",
+      "last_seen": "2025-12-15T12:00:00.809999+00:00",
+      "packets": 9,
+      "bytes": 352,
+      "evidence": [
+        {
+          "field": "vendor",
+          "value": "Rockwell Automation/Allen-Bradley",
+          "source": "enip:list-identity",
+          "confidence": "high",
+          "ts": 1765800000.639999
+        },
+        {
+          "field": "device_type",
+          "value": "Programmable Logic Controller",
+          "source": "enip:list-identity",
+          "confidence": "high",
+          "ts": 1765800000.639999
+        },
+        {
+          "field": "product_code",
+          "value": "108",
+          "source": "enip:list-identity",
+          "confidence": "high",
+          "ts": 1765800000.639999
+        },
+        {
+          "field": "product_name",
+          "value": "1769-L33ER/A LOGIX5333ER",
+          "source": "enip:list-identity",
+          "confidence": "high",
+          "ts": 1765800000.639999
+        },
+        {
+          "field": "model",
+          "value": "1769-L33ER/A LOGIX5333ER",
+          "source": "enip:list-identity",
+          "confidence": "medium",
+          "ts": 1765800000.639999
+        },
+        {
+          "field": "firmware",
+          "value": "32.011",
+          "source": "enip:list-identity",
+          "confidence": "high",
+          "ts": 1765800000.639999
+        },
+        {
+          "field": "serial_number",
+          "value": "0x60a1b2c3",
+          "source": "enip:list-identity",
+          "confidence": "high",
+          "ts": 1765800000.639999
+        }
+      ]
+    },
+    {
+      "asset_id": "10.10.40.5",
+      "ip": "10.10.40.5",
+      "macs": [
+        "02:00:00:40:00:05"
+      ],
+      "mac_vendor": null,
+      "vlans": [],
+      "role": "RTU / outstation",
+      "role_reason": "responds as DNP3 outstation / IEC-104 controlled station",
+      "purdue_level": "L1 (inferred)",
+      "vendor": null,
+      "model": null,
+      "product_name": null,
+      "part_number": null,
+      "product_code": null,
+      "device_type": null,
+      "firmware": null,
+      "hardware_version": null,
+      "serial_number": null,
+      "name": null,
+      "plant_id": null,
+      "location": null,
+      "application_uri": null,
+      "identity_confidence": "none",
+      "os_guess": "Linux / embedded (initial TTL 64)",
+      "protocols_served": [
+        "dnp3"
+      ],
+      "protocols_used": [],
+      "protocol_addresses": {
+        "dnp3_outstation": [
+          "10"
+        ]
+      },
+      "operations_sent": {},
+      "tags": [
+        "dnp3-outstation",
+        "dnp3-unsolicited"
+      ],
+      "first_seen": "2025-12-15T12:00:00.829999+00:00",
+      "last_seen": "2025-12-15T12:00:00.949999+00:00",
+      "packets": 7,
+      "bytes": 120,
+      "evidence": []
+    },
+    {
+      "asset_id": "10.10.40.6",
+      "ip": "10.10.40.6",
+      "macs": [
+        "02:00:00:40:00:06"
+      ],
+      "mac_vendor": null,
+      "vlans": [],
+      "role": "RTU / outstation",
+      "role_reason": "responds as DNP3 outstation / IEC-104 controlled station",
+      "purdue_level": "L1 (inferred)",
+      "vendor": null,
+      "model": null,
+      "product_name": null,
+      "part_number": null,
+      "product_code": null,
+      "device_type": null,
+      "firmware": null,
+      "hardware_version": null,
+      "serial_number": null,
+      "name": null,
+      "plant_id": null,
+      "location": null,
+      "application_uri": null,
+      "identity_confidence": "none",
+      "os_guess": "Linux / embedded (initial TTL 64)",
+      "protocols_served": [
+        "iec104"
+      ],
+      "protocols_used": [],
+      "protocol_addresses": {
+        "iec104_common_address": [
+          "7"
+        ]
+      },
+      "operations_sent": {},
+      "tags": [
+        "iec104-controlled-station"
+      ],
+      "first_seen": "2025-12-15T12:00:00.969999+00:00",
+      "last_seen": "2025-12-15T12:00:01.069999+00:00",
+      "packets": 6,
+      "bytes": 48,
+      "evidence": []
+    },
+    {
+      "asset_id": "10.10.50.10",
+      "ip": "10.10.50.10",
+      "macs": [
+        "02:00:00:50:00:10"
+      ],
+      "mac_vendor": null,
+      "vlans": [],
+      "role": "BMS controller",
+      "role_reason": "announces itself as a BACnet device",
+      "purdue_level": "L1 (inferred)",
+      "vendor": "Johnson Controls",
+      "model": "MS-NAE5510-3",
+      "product_name": null,
+      "part_number": null,
+      "product_code": null,
+      "device_type": null,
+      "firmware": "12.0.1.212",
+      "hardware_version": null,
+      "serial_number": null,
+      "name": "NAE-CHILLER-PLANT",
+      "plant_id": null,
+      "location": "Admin building B1",
+      "application_uri": null,
+      "identity_confidence": "high",
+      "os_guess": "network device / RTOS (initial TTL 255)",
+      "protocols_served": [
+        "bacnet"
+      ],
+      "protocols_used": [],
+      "protocol_addresses": {
+        "bacnet_device_instance": [
+          "1001"
+        ]
+      },
+      "operations_sent": {},
+      "tags": [
+        "bacnet-device"
+      ],
+      "first_seen": "2025-12-15T12:00:01.089999+00:00",
+      "last_seen": "2025-12-15T12:00:01.149999+00:00",
+      "packets": 4,
+      "bytes": 175,
+      "evidence": [
+        {
+          "field": "vendor",
+          "value": "Johnson Controls, Inc.",
+          "source": "bacnet:i-am",
+          "confidence": "medium",
+          "ts": 1765800001.089999
+        },
+        {
+          "field": "vendor",
+          "value": "Johnson Controls",
+          "source": "bacnet:read-property",
+          "confidence": "high",
+          "ts": 1765800001.109999
+        },
+        {
+          "field": "model",
+          "value": "MS-NAE5510-3",
+          "source": "bacnet:read-property",
+          "confidence": "high",
+          "ts": 1765800001.109999
+        },
+        {
+          "field": "firmware",
+          "value": "12.0.1.212",
+          "source": "bacnet:read-property",
+          "confidence": "high",
+          "ts": 1765800001.109999
+        },
+        {
+          "field": "name",
+          "value": "NAE-CHILLER-PLANT",
+          "source": "bacnet:read-property",
+          "confidence": "high",
+          "ts": 1765800001.109999
+        },
+        {
+          "field": "location",
+          "value": "Admin building B1",
+          "source": "bacnet:read-property",
+          "confidence": "high",
+          "ts": 1765800001.109999
+        }
+      ]
+    },
+    {
+      "asset_id": "10.10.50.100",
+      "ip": "10.10.50.100",
+      "macs": [
+        "02:00:00:50:01:00"
+      ],
+      "mac_vendor": null,
+      "vlans": [],
+      "role": "HMI / SCADA client",
+      "role_reason": "polls controllers over bacnet",
+      "purdue_level": "L2 (inferred)",
+      "vendor": null,
+      "model": null,
+      "product_name": null,
+      "part_number": null,
+      "product_code": null,
+      "device_type": null,
+      "firmware": null,
+      "hardware_version": null,
+      "serial_number": null,
+      "name": null,
+      "plant_id": null,
+      "location": null,
+      "application_uri": null,
+      "identity_confidence": "none",
+      "os_guess": "Windows (initial TTL 128)",
+      "protocols_served": [],
+      "protocols_used": [
+        "bacnet"
+      ],
+      "protocol_addresses": {},
+      "operations_sent": {
+        "discovery": 1,
+        "read": 2,
+        "write": 1
+      },
+      "tags": [],
+      "first_seen": "2025-12-15T12:00:01.079999+00:00",
+      "last_seen": "2025-12-15T12:00:01.139999+00:00",
+      "packets": 4,
+      "bytes": 80,
+      "evidence": []
+    },
+    {
+      "asset_id": "10.10.60.10",
+      "ip": "10.10.60.10",
+      "macs": [
+        "02:00:00:60:00:10"
+      ],
+      "mac_vendor": null,
+      "vlans": [],
+      "role": "OPC UA server (SCADA / historian / gateway)",
+      "role_reason": "answers OPC UA",
+      "purdue_level": "L3 (inferred)",
+      "vendor": null,
+      "model": null,
+      "product_name": "urn:example:ua-gateway",
+      "part_number": null,
+      "product_code": null,
+      "device_type": null,
+      "firmware": null,
+      "hardware_version": null,
+      "serial_number": null,
+      "name": "Riverside UA Gateway",
+      "plant_id": null,
+      "location": null,
+      "application_uri": "urn:riverside:opcua:gateway",
+      "identity_confidence": "high",
+      "os_guess": "Linux / embedded (initial TTL 64)",
+      "protocols_served": [
+        "opcua"
+      ],
+      "protocols_used": [],
+      "protocol_addresses": {
+        "opcua_endpoint": [
+          "opc.tcp://10.10.60.10:4840/riverside"
+        ],
+        "opcua_security_policy": [
+          "None"
+        ]
+      },
+      "operations_sent": {},
+      "tags": [
+        "opcua-server",
+        "opcua-weak-policy:None"
+      ],
+      "first_seen": "2025-12-15T12:00:01.169999+00:00",
+      "last_seen": "2025-12-15T12:00:01.339999+00:00",
+      "packets": 9,
+      "bytes": 871,
+      "evidence": [
+        {
+          "field": "application_uri",
+          "value": "urn:riverside:opcua:gateway",
+          "source": "opcua:application-description",
+          "confidence": "high",
+          "ts": 1765800001.239999
+        },
+        {
+          "field": "product_name",
+          "value": "urn:example:ua-gateway",
+          "source": "opcua:application-description",
+          "confidence": "medium",
+          "ts": 1765800001.239999
+        },
+        {
+          "field": "name",
+          "value": "Riverside UA Gateway",
+          "source": "opcua:application-description",
+          "confidence": "medium",
+          "ts": 1765800001.239999
+        }
+      ]
+    },
+    {
+      "asset_id": "10.10.60.20",
+      "ip": "10.10.60.20",
+      "macs": [
+        "02:00:00:60:00:20"
+      ],
+      "mac_vendor": null,
+      "vlans": [],
+      "role": "OPC UA client",
+      "role_reason": "connects to OPC UA servers",
+      "purdue_level": "L3 (inferred)",
+      "vendor": null,
+      "model": null,
+      "product_name": "urn:example:historian-collector",
+      "part_number": null,
+      "product_code": null,
+      "device_type": null,
+      "firmware": null,
+      "hardware_version": null,
+      "serial_number": null,
+      "name": "Riverside Historian Collector",
+      "plant_id": null,
+      "location": null,
+      "application_uri": "urn:riverside:historian",
+      "identity_confidence": "high",
+      "os_guess": "Windows (initial TTL 128)",
+      "protocols_served": [],
+      "protocols_used": [
+        "opcua"
+      ],
+      "protocol_addresses": {},
+      "operations_sent": {
+        "discovery": 1,
+        "other": 1,
+        "read": 4
+      },
+      "tags": [
+        "opcua-client"
+      ],
+      "first_seen": "2025-12-15T12:00:01.159999+00:00",
+      "last_seen": "2025-12-15T12:00:01.329999+00:00",
+      "packets": 10,
+      "bytes": 850,
+      "evidence": [
+        {
+          "field": "application_uri",
+          "value": "urn:riverside:historian",
+          "source": "opcua:application-description",
+          "confidence": "high",
+          "ts": 1765800001.229999
+        },
+        {
+          "field": "product_name",
+          "value": "urn:example:historian-collector",
+          "source": "opcua:application-description",
+          "confidence": "medium",
+          "ts": 1765800001.229999
+        },
+        {
+          "field": "name",
+          "value": "Riverside Historian Collector",
+          "source": "opcua:application-description",
+          "confidence": "medium",
+          "ts": 1765800001.229999
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "src": "10.10.20.10",
+      "dst": "10.10.30.20",
+      "protocol": "modbus",
+      "transport": "tcp",
+      "port": 502,
+      "packets": 21,
+      "bytes": 376,
+      "first_seen": "2025-12-15T12:00:00.010000+00:00",
+      "last_seen": "2025-12-15T12:00:00.210000+00:00",
+      "operations": {
+        "diagnostic": 1,
+        "read": 6,
+        "write": 1
+      },
+      "functions": {
+        "Read Holding Registers": 6,
+        "Encapsulated Interface (MEI)": 1,
+        "Write Single Register": 1
+      }
+    },
+    {
+      "src": "10.10.20.10",
+      "dst": "10.10.30.10",
+      "protocol": "s7comm",
+      "transport": "tcp",
+      "port": 102,
+      "packets": 19,
+      "bytes": 456,
+      "first_seen": "2025-12-15T12:00:00.290000+00:00",
+      "last_seen": "2025-12-15T12:00:00.470000+00:00",
+      "operations": {
+        "other": 1,
+        "read": 5
+      },
+      "functions": {
+        "Read Var": 5,
+        "Setup Communication": 1
+      }
+    },
+    {
+      "src": "10.10.60.20",
+      "dst": "10.10.60.10",
+      "protocol": "opcua",
+      "transport": "tcp",
+      "port": 4840,
+      "packets": 19,
+      "bytes": 1721,
+      "first_seen": "2025-12-15T12:00:01.159999+00:00",
+      "last_seen": "2025-12-15T12:00:01.339999+00:00",
+      "operations": {
+        "discovery": 1,
+        "other": 1,
+        "read": 4
+      },
+      "functions": {
+        "ReadRequest": 4,
+        "Hello": 1,
+        "CreateSessionRequest": 1
+      }
+    },
+    {
+      "src": "10.10.20.10",
+      "dst": "10.10.30.30",
+      "protocol": "enip",
+      "transport": "udp",
+      "port": 44818,
+      "packets": 18,
+      "bytes": 712,
+      "first_seen": "2025-12-15T12:00:00.639999+00:00",
+      "last_seen": "2025-12-15T12:00:00.809999+00:00",
+      "operations": {
+        "read": 4,
+        "write": 1
+      },
+      "functions": {
+        "Read Tag": 4,
+        "Write Tag": 1
+      }
+    },
+    {
+      "src": "10.10.20.20",
+      "dst": "10.10.30.10",
+      "protocol": "s7comm",
+      "transport": "tcp",
+      "port": 102,
+      "packets": 15,
+      "bytes": 621,
+      "first_seen": "2025-12-15T12:00:00.480000+00:00",
+      "last_seen": "2025-12-15T12:00:00.619999+00:00",
+      "operations": {
+        "diagnostic": 2,
+        "other": 1,
+        "program": 1
+      },
+      "functions": {
+        "Setup Communication": 1,
+        "Read SZL 0x0011": 1,
+        "Read SZL 0x001c": 1,
+        "Request Download": 1
+      }
+    },
+    {
+      "src": "10.10.20.30",
+      "dst": "10.10.40.5",
+      "protocol": "dnp3",
+      "transport": "tcp",
+      "port": 20000,
+      "packets": 14,
+      "bytes": 236,
+      "first_seen": "2025-12-15T12:00:00.819999+00:00",
+      "last_seen": "2025-12-15T12:00:00.949999+00:00",
+      "operations": {
+        "control": 1,
+        "read": 3
+      },
+      "functions": {
+        "Read": 3,
+        "Direct Operate": 1
+      }
+    },
+    {
+      "src": "10.10.20.30",
+      "dst": "10.10.40.6",
+      "protocol": "iec104",
+      "transport": "tcp",
+      "port": 2404,
+      "packets": 12,
+      "bytes": 86,
+      "first_seen": "2025-12-15T12:00:00.959999+00:00",
+      "last_seen": "2025-12-15T12:00:01.069999+00:00",
+      "operations": {
+        "control": 1,
+        "read": 1
+      },
+      "functions": {
+        "Interrogation": 1,
+        "Command (type 45)": 1
+      }
+    },
+    {
+      "src": "10.10.20.20",
+      "dst": "10.10.30.20",
+      "protocol": "modbus",
+      "transport": "tcp",
+      "port": 502,
+      "packets": 7,
+      "bytes": 28,
+      "first_seen": "2025-12-15T12:00:00.220000+00:00",
+      "last_seen": "2025-12-15T12:00:00.280000+00:00",
+      "operations": {
+        "program": 1
+      },
+      "functions": {
+        "Schneider UMAS": 1
+      }
+    },
+    {
+      "src": "10.10.50.100",
+      "dst": "10.10.50.10",
+      "protocol": "bacnet",
+      "transport": "udp",
+      "port": 47808,
+      "packets": 6,
+      "bytes": 223,
+      "first_seen": "2025-12-15T12:00:01.099999+00:00",
+      "last_seen": "2025-12-15T12:00:01.149999+00:00",
+      "operations": {
+        "read": 2,
+        "write": 1
+      },
+      "functions": {
+        "ReadPropertyMultiple": 1,
+        "ReadProperty": 1,
+        "WriteProperty": 1
+      }
+    },
+    {
+      "src": "10.10.20.10",
+      "dst": "10.10.30.255",
+      "protocol": "enip",
+      "transport": "udp",
+      "port": 44818,
+      "packets": 1,
+      "bytes": 24,
+      "first_seen": "2025-12-15T12:00:00.629999+00:00",
+      "last_seen": "2025-12-15T12:00:00.629999+00:00",
+      "operations": {
+        "discovery": 1
+      },
+      "functions": {
+        "ListIdentity": 1
+      }
+    },
+    {
+      "src": "10.10.50.100",
+      "dst": "10.10.50.255",
+      "protocol": "bacnet",
+      "transport": "udp",
+      "port": 47808,
+      "packets": 1,
+      "bytes": 12,
+      "first_seen": "2025-12-15T12:00:01.079999+00:00",
+      "last_seen": "2025-12-15T12:00:01.079999+00:00",
+      "operations": {
+        "discovery": 1
+      },
+      "functions": {
+        "Who-Is": 1
+      }
+    }
+  ]
+}

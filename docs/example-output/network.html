@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OT asset inventory - communication map</title>
+<style>
+  :root { --bg:#0f1419; --panel:#161c23; --text:#d8dee9; --muted:#8a97a8; --line:#2a333d; --accent:#4fb3d9; --risk:#e5534b; }
+  @media (prefers-color-scheme: light) {
+    :root { --bg:#f6f8fa; --panel:#ffffff; --text:#1f2328; --muted:#59636e; --line:#d0d7de; --accent:#0969da; --risk:#cf222e; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; font:14px/1.4 system-ui, -apple-system, Segoe UI, sans-serif; background:var(--bg); color:var(--text); display:flex; height:100vh; }
+  #main { flex:1; position:relative; overflow:hidden; }
+  svg { width:100%; height:100%; display:block; cursor:grab; }
+  aside { width:360px; background:var(--panel); border-left:1px solid var(--line); padding:16px; overflow:auto; }
+  h1 { font-size:16px; margin:0 0 4px; }
+  .muted { color:var(--muted); font-size:12px; }
+  .band-label { fill:var(--muted); font-size:12px; font-weight:600; }
+  .band { fill:none; stroke:var(--line); stroke-dasharray:4 4; }
+  .link { stroke:var(--muted); stroke-opacity:.55; fill:none; }
+  .link.risky { stroke:var(--risk); stroke-opacity:.9; stroke-dasharray:6 3; }
+  .node circle { stroke:var(--bg); stroke-width:2; cursor:pointer; }
+  .node text { fill:var(--text); font-size:11px; pointer-events:none; }
+  .node.sel circle { stroke:var(--accent); stroke-width:3; }
+  .edge-label { fill:var(--muted); font-size:10px; }
+  table { width:100%; border-collapse:collapse; font-size:12px; }
+  td { padding:3px 4px; border-bottom:1px solid var(--line); vertical-align:top; word-break:break-word; }
+  td:first-child { color:var(--muted); width:38%; }
+  .legend span { display:inline-flex; align-items:center; gap:6px; margin:2px 10px 2px 0; font-size:12px; }
+  .legend i { width:10px; height:10px; border-radius:50%; display:inline-block; }
+  .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:12px 0; }
+  .stat { background:var(--bg); border:1px solid var(--line); border-radius:6px; padding:8px; }
+  .stat b { display:block; font-size:18px; }
+  input { width:100%; padding:6px 8px; border-radius:6px; border:1px solid var(--line); background:var(--bg); color:var(--text); margin:8px 0; }
+</style>
+</head>
+<body>
+<div id="main"><svg id="svg"></svg></div>
+<aside>
+  <h1>OT communication map</h1>
+  <div class="muted" id="src"></div>
+  <div class="stats" id="stats"></div>
+  <input id="q" placeholder="Filter by IP, vendor, role, protocol..." aria-label="Filter">
+  <div class="legend" id="legend"></div>
+  <p class="muted">Red dashed edges carry write, program or control operations. Drag to pan, scroll to zoom, click a node for details. Purdue levels are inferred from behaviour.</p>
+  <div id="details"><p class="muted">Select an asset.</p></div>
+</aside>
+<script>
+const DATA = {"graph": {"nodes": [{"id": "10.10.20.10", "role": "HMI / SCADA client", "level": "L2 (inferred)", "label": "10.10.20.10", "vendor": null, "details": {"asset_id": "10.10.20.10", "ip": "10.10.20.10", "macs": ["02:00:00:20:00:10"], "role": "HMI / SCADA client", "role_reason": "polls controllers over enip, modbus, s7comm", "purdue_level": "L2 (inferred)", "identity_confidence": "none", "os_guess": "Windows (initial TTL 128)", "protocols_used": ["enip", "modbus", "s7comm"], "protocol_addresses": {"s7_connection_type": ["OP"]}, "operations_sent": {"diagnostic": 1, "discovery": 1, "other": 1, "read": 15, "write": 2}, "first_seen": "2025-12-15T12:00:00.010000+00:00", "last_seen": "2025-12-15T12:00:00.799999+00:00", "packets": 31, "bytes": 681}}, {"id": "10.10.20.20", "role": "Engineering workstation", "level": "L2 (inferred)", "label": "10.10.20.20", "vendor": null, "details": {"asset_id": "10.10.20.20", "ip": "10.10.20.20", "macs": ["02:00:00:20:00:20"], "role": "Engineering workstation", "role_reason": "sends programming / configuration requests (s7, umas)", "purdue_level": "L2 (inferred)", "identity_confidence": "none", "os_guess": "Windows (initial TTL 128)", "protocols_used": ["modbus", "s7comm"], "protocol_addresses": {"s7_connection_type": ["PG"]}, "operations_sent": {"diagnostic": 2, "other": 1, "program": 2}, "tags": ["engineering-protocol:s7", "engineering-protocol:umas"], "first_seen": "2025-12-15T12:00:00.220000+00:00", "last_seen": "2025-12-15T12:00:00.609999+00:00", "packets": 12, "bytes": 158}}, {"id": "10.10.20.30", "role": "SCADA master", "level": "L2 (inferred)", "label": "10.10.20.30", "vendor": null, "details": {"asset_id": "10.10.20.30", "ip": "10.10.20.30", "macs": ["02:00:00:20:00:30"], "role": "SCADA master", "role_reason": "polls outstations (DNP3 / IEC-104)", "purdue_level": "L2 (inferred)", "identity_confidence": "none", "os_guess": "Linux / embedded (initial TTL 64)", "protocols_used": ["dnp3", "iec104"], "protocol_addresses": {"dnp3_master": ["1"]}, "operations_sent": {"control": 2, "read": 4}, "tags": ["dnp3-master", "iec104-controlling-station"], "first_seen": "2025-12-15T12:00:00.819999+00:00", "last_seen": "2025-12-15T12:00:01.059999+00:00", "packets": 13, "bytes": 154}}, {"id": "10.10.30.10", "role": "PLC / controller", "level": "L1 (inferred)", "label": "PLC_INTAKE", "vendor": "Siemens", "details": {"asset_id": "10.10.30.10", "ip": "10.10.30.10", "macs": ["00:1b:1b:30:00:10"], "mac_vendor": "Siemens AG", "role": "PLC / controller", "role_reason": "answers s7comm", "purdue_level": "L1 (inferred)", "vendor": "Siemens", "model": "CPU 315-2 PN/DP", "product_name": "CPU 315-2 PN/DP", "part_number": "6ES7 315-2EH14-0AB0", "firmware": "V3.2.6", "hardware_version": "4", "serial_number": "S C-X4U421302009", "name": "PLC_INTAKE", "plant_id": "RIVERSIDE-WTP", "location": "Intake pump house", "identity_confidence": "high", "os_guess": "embedded (initial TTL 32)", "protocols_served": ["s7comm"], "protocol_addresses": {"s7_rack_slot": ["0/2"]}, "operations_sent": {"discovery": 1}, "tags": ["profinet-dcp-identify-sender"], "first_seen": "2025-12-15T12:00:00.300000+00:00", "last_seen": "2025-12-15T12:00:00.619999+00:00", "packets": 16, "bytes": 727}}, {"id": "10.10.30.11", "role": "Field I/O device", "level": "L0 (inferred)", "label": "et200sp-intake-1", "vendor": "Siemens AG", "details": {"asset_id": "10.10.30.11", "ip": "10.10.30.11", "macs": ["00:1b:1b:30:00:11"], "mac_vendor": "Siemens AG", "role": "Field I/O device", "role_reason": "PROFINET IO-Device", "purdue_level": "L0 (inferred)", "vendor": "Siemens AG", "model": "ET200SP", "product_code": "0x002a:0x0313", "device_type": "IO-Device", "name": "et200sp-intake-1", "identity_confidence": "high", "protocols_served": ["profinet-dcp"], "tags": ["profinet-device", "profinet-rt"], "packets": 0, "bytes": 0}}, {"id": "10.10.30.20", "role": "PLC / controller", "level": "L1 (inferred)", "label": "BMX P34 2020", "vendor": "Schneider Electric", "details": {"asset_id": "10.10.30.20", "ip": "10.10.30.20", "macs": ["00:80:f4:30:00:20"], "mac_vendor": "Telemecanique Electrique", "role": "PLC / controller", "role_reason": "answers modbus", "purdue_level": "L1 (inferred)", "vendor": "Schneider Electric", "model": "BMX P34 2020", "product_name": "Modicon M340", "product_code": "BMX P34 2020", "firmware": "v3.10", "identity_confidence": "high", "os_guess": "Linux / embedded (initial TTL 64)", "protocols_served": ["modbus"], "protocol_addresses": {"modbus_unit": ["0", "1", "255"]}, "first_seen": "2025-12-15T12:00:00.020000+00:00", "last_seen": "2025-12-15T12:00:00.280000+00:00", "packets": 13, "bytes": 299}}, {"id": "10.10.30.30", "role": "PLC / controller", "level": "L1 (inferred)", "label": "1769-L33ER/A LOGIX5333ER", "vendor": "Rockwell Automation/Allen-Bradley", "details": {"asset_id": "10.10.30.30", "ip": "10.10.30.30", "macs": ["00:1d:9c:30:00:30"], "mac_vendor": "Rockwell Automation", "role": "PLC / controller", "role_reason": "answers enip", "purdue_level": "L1 (inferred)", "vendor": "Rockwell Automation/Allen-Bradley", "model": "1769-L33ER/A LOGIX5333ER", "product_name": "1769-L33ER/A LOGIX5333ER", "product_code": "108", "device_type": "Programmable Logic Controller", "firmware": "32.011", "serial_number": "0x60a1b2c3", "identity_confidence": "high", "os_guess": "Linux / embedded (initial TTL 64)", "protocols_served": ["enip"], "first_seen": "2025-12-15T12:00:00.639999+00:00", "last_seen": "2025-12-15T12:00:00.809999+00:00", "packets": 9, "bytes": 352}}, {"id": "10.10.40.5", "role": "RTU / outstation", "level": "L1 (inferred)", "label": "10.10.40.5", "vendor": null, "details": {"asset_id": "10.10.40.5", "ip": "10.10.40.5", "macs": ["02:00:00:40:00:05"], "role": "RTU / outstation", "role_reason": "responds as DNP3 outstation / IEC-104 controlled station", "purdue_level": "L1 (inferred)", "identity_confidence": "none", "os_guess": "Linux / embedded (initial TTL 64)", "protocols_served": ["dnp3"], "protocol_addresses": {"dnp3_outstation": ["10"]}, "tags": ["dnp3-outstation", "dnp3-unsolicited"], "first_seen": "2025-12-15T12:00:00.829999+00:00", "last_seen": "2025-12-15T12:00:00.949999+00:00", "packets": 7, "bytes": 120}}, {"id": "10.10.40.6", "role": "RTU / outstation", "level": "L1 (inferred)", "label": "10.10.40.6", "vendor": null, "details": {"asset_id": "10.10.40.6", "ip": "10.10.40.6", "macs": ["02:00:00:40:00:06"], "role": "RTU / outstation", "role_reason": "responds as DNP3 outstation / IEC-104 controlled station", "purdue_level": "L1 (inferred)", "identity_confidence": "none", "os_guess": "Linux / embedded (initial TTL 64)", "protocols_served": ["iec104"], "protocol_addresses": {"iec104_common_address": ["7"]}, "tags": ["iec104-controlled-station"], "first_seen": "2025-12-15T12:00:00.969999+00:00", "last_seen": "2025-12-15T12:00:01.069999+00:00", "packets": 6, "bytes": 48}}, {"id": "10.10.50.10", "role": "BMS controller", "level": "L1 (inferred)", "label": "NAE-CHILLER-PLANT", "vendor": "Johnson Controls", "details": {"asset_id": "10.10.50.10", "ip": "10.10.50.10", "macs": ["02:00:00:50:00:10"], "role": "BMS controller", "role_reason": "announces itself as a BACnet device", "purdue_level": "L1 (inferred)", "vendor": "Johnson Controls", "model": "MS-NAE5510-3", "firmware": "12.0.1.212", "name": "NAE-CHILLER-PLANT", "location": "Admin building B1", "identity_confidence": "high", "os_guess": "network device / RTOS (initial TTL 255)", "protocols_served": ["bacnet"], "protocol_addresses": {"bacnet_device_instance": ["1001"]}, "tags": ["bacnet-device"], "first_seen": "2025-12-15T12:00:01.089999+00:00", "last_seen": "2025-12-15T12:00:01.149999+00:00", "packets": 4, "bytes": 175}}, {"id": "10.10.50.100", "role": "HMI / SCADA client", "level": "L2 (inferred)", "label": "10.10.50.100", "vendor": null, "details": {"asset_id": "10.10.50.100", "ip": "10.10.50.100", "macs": ["02:00:00:50:01:00"], "role": "HMI / SCADA client", "role_reason": "polls controllers over bacnet", "purdue_level": "L2 (inferred)", "identity_confidence": "none", "os_guess": "Windows (initial TTL 128)", "protocols_used": ["bacnet"], "operations_sent": {"discovery": 1, "read": 2, "write": 1}, "first_seen": "2025-12-15T12:00:01.079999+00:00", "last_seen": "2025-12-15T12:00:01.139999+00:00", "packets": 4, "bytes": 80}}, {"id": "10.10.60.10", "role": "OPC UA server (SCADA / historian / gateway)", "level": "L3 (inferred)", "label": "Riverside UA Gateway", "vendor": null, "details": {"asset_id": "10.10.60.10", "ip": "10.10.60.10", "macs": ["02:00:00:60:00:10"], "role": "OPC UA server (SCADA / historian / gateway)", "role_reason": "answers OPC UA", "purdue_level": "L3 (inferred)", "product_name": "urn:example:ua-gateway", "name": "Riverside UA Gateway", "application_uri": "urn:riverside:opcua:gateway", "identity_confidence": "high", "os_guess": "Linux / embedded (initial TTL 64)", "protocols_served": ["opcua"], "protocol_addresses": {"opcua_endpoint": ["opc.tcp://10.10.60.10:4840/riverside"], "opcua_security_policy": ["None"]}, "tags": ["opcua-server", "opcua-weak-policy:None"], "first_seen": "2025-12-15T12:00:01.169999+00:00", "last_seen": "2025-12-15T12:00:01.339999+00:00", "packets": 9, "bytes": 871}}, {"id": "10.10.60.20", "role": "OPC UA client", "level": "L3 (inferred)", "label": "Riverside Historian Collector", "vendor": null, "details": {"asset_id": "10.10.60.20", "ip": "10.10.60.20", "macs": ["02:00:00:60:00:20"], "role": "OPC UA client", "role_reason": "connects to OPC UA servers", "purdue_level": "L3 (inferred)", "product_name": "urn:example:historian-collector", "name": "Riverside Historian Collector", "application_uri": "urn:riverside:historian", "identity_confidence": "high", "os_guess": "Windows (initial TTL 128)", "protocols_used": ["opcua"], "operations_sent": {"discovery": 1, "other": 1, "read": 4}, "tags": ["opcua-client"], "first_seen": "2025-12-15T12:00:01.159999+00:00", "last_seen": "2025-12-15T12:00:01.329999+00:00", "packets": 10, "bytes": 850}}], "links": [{"source": "10.10.20.10", "target": "10.10.30.20", "protocol": "modbus", "packets": 21, "risky": true, "operations": {"diagnostic": 1, "read": 6, "write": 1}}, {"source": "10.10.20.10", "target": "10.10.30.10", "protocol": "s7comm", "packets": 19, "risky": false, "operations": {"other": 1, "read": 5}}, {"source": "10.10.60.20", "target": "10.10.60.10", "protocol": "opcua", "packets": 19, "risky": false, "operations": {"discovery": 1, "other": 1, "read": 4}}, {"source": "10.10.20.10", "target": "10.10.30.30", "protocol": "enip", "packets": 18, "risky": true, "operations": {"read": 4, "write": 1}}, {"source": "10.10.20.20", "target": "10.10.30.10", "protocol": "s7comm", "packets": 15, "risky": true, "operations": {"diagnostic": 2, "other": 1, "program": 1}}, {"source": "10.10.20.30", "target": "10.10.40.5", "protocol": "dnp3", "packets": 14, "risky": true, "operations": {"control": 1, "read": 3}}, {"source": "10.10.20.30", "target": "10.10.40.6", "protocol": "iec104", "packets": 12, "risky": true, "operations": {"control": 1, "read": 1}}, {"source": "10.10.20.20", "target": "10.10.30.20", "protocol": "modbus", "packets": 7, "risky": true, "operations": {"program": 1}}, {"source": "10.10.50.100", "target": "10.10.50.10", "protocol": "bacnet", "packets": 6, "risky": true, "operations": {"read": 2, "write": 1}}]}, "summary": {"packets": 150, "decoded": 150, "ot_packets": 138, "assets": 13, "connections": 11, "first_seen": "2025-12-15T12:00:00.010000+00:00", "last_seen": "2025-12-15T12:00:01.481998+00:00"}, "source": "riverside_plant.pcap", "version": "0.1.0"};
+const COLORS = {
+  "PLC / controller":"#e8a33d", "RTU / outstation":"#d9822b", "BMS controller":"#b58df0",
+  "Field I/O device":"#a0a76b", "Engineering workstation":"#e5534b", "HMI / SCADA client":"#4fb3d9",
+  "SCADA master":"#3b8eea", "OPC UA server (SCADA / historian / gateway)":"#57ab5a",
+  "OPC UA client":"#7cc67f", "OT client":"#8a97a8", "unknown":"#6e7781"
+};
+const ALL_LEVELS = ["L3", "L2", "L1", "L0", "?"];
+const svgNS = "http://www.w3.org/2000/svg";
+const svg = document.getElementById("svg");
+const el = (t, a={}, p) => { const e=document.createElementNS(svgNS,t); for (const k in a) e.setAttribute(k,a[k]); if (p) p.appendChild(e); return e; };
+const g = DATA.graph;
+const levelOf = n => (n.level || "?").slice(0, 2);
+const LEVELS = ALL_LEVELS.filter(lv => g.nodes.some(n => levelOf(n) === lv));
+document.getElementById("src").textContent = `${DATA.source || "capture"} - v${DATA.version}`;
+const s = DATA.summary;
+document.getElementById("stats").innerHTML =
+  `<div class="stat"><b>${s.assets}</b>assets</div><div class="stat"><b>${s.connections}</b>connections</div><div class="stat"><b>${s.ot_packets}</b>OT packets</div>`;
+const roles = [...new Set(g.nodes.map(n => n.role))];
+document.getElementById("legend").innerHTML = roles.map(r => `<span><i style="background:${COLORS[r]||"#999"}"></i>${r}</span>`).join("");
+
+const W = () => svg.clientWidth, H = () => svg.clientHeight;
+const bandY = lv => { const i = LEVELS.indexOf(lv); return (i < 0 ? 4 : i) * (H() / LEVELS.length) + H() / LEVELS.length / 2; };
+const byId = {};
+LEVELS.forEach(lv => {
+  const row = g.nodes.filter(n => levelOf(n) === lv);
+  row.forEach((n, i) => { n.x = W() * (i + 1) / (row.length + 1); n.y = bandY(lv); n.vx = 0; n.vy = 0; byId[n.id] = n; });
+});
+g.links.forEach(l => { l.s = byId[l.source]; l.t = byId[l.target]; });
+
+const root = el("g", {}, svg);
+const bands = el("g", {}, root), linkG = el("g", {}, root), nodeG = el("g", {}, root);
+LEVELS.forEach((lv, i) => {
+  const h = H() / LEVELS.length;
+  el("rect", {class:"band", x:-5000, y:i*h, width:10000, height:h}, bands);
+  el("text", {class:"band-label", x:12, y:i*h+18}, bands).textContent = lv === "?" ? "Unclassified" : `Purdue ${lv}`;
+});
+const defs = el("defs", {}, svg);
+const marker = el("marker", {id:"arrow", viewBox:"0 0 10 10", refX:20, refY:5, markerWidth:6, markerHeight:6, orient:"auto-start-reverse"}, defs);
+el("path", {d:"M0,0L10,5L0,10z", fill:"currentColor", style:"color:var(--muted)"}, marker);
+
+g.links.forEach(l => {
+  l.path = el("line", {class:"link" + (l.risky ? " risky" : ""), "stroke-width": Math.min(1 + Math.log10(l.packets + 1) * 1.5, 6), "marker-end":"url(#arrow)"}, linkG);
+  const title = el("title", {}, l.path); title.textContent = `${l.source} -> ${l.target} ${l.protocol} (${l.packets} pkts) ${JSON.stringify(l.operations)}`;
+  l.label = el("text", {class:"edge-label"}, linkG); l.label.textContent = l.protocol;
+});
+g.nodes.forEach(n => {
+  n.g = el("g", {class:"node"}, nodeG);
+  el("circle", {r: 9, fill: COLORS[n.role] || "#999"}, n.g);
+  const t = el("text", {x: 13, y: 4}, n.g); t.textContent = n.label === n.id ? n.id : `${n.label} (${n.id})`;
+  n.g.addEventListener("click", ev => { ev.stopPropagation(); select(n); });
+});
+
+function tick() {
+  const k = 0.02;
+  for (const a of g.nodes) {
+    for (const b of g.nodes) {
+      if (a === b) continue;
+      let dx = a.x - b.x, dy = a.y - b.y, d2 = dx*dx + dy*dy + 0.01;
+      if (d2 < 90000) { const f = 1200 / d2; a.vx += dx * f; a.vy += dy * f * .2; }
+    }
+  }
+  for (const l of g.links) {
+    const dx = l.t.x - l.s.x, f = dx * k * 0.15;
+    l.s.vx += f; l.t.vx -= f;
+  }
+  for (const n of g.nodes) {
+    n.vx += (W()/2 - n.x) * 0.002;
+    n.vy += (bandY(levelOf(n)) - n.y) * 0.08;
+    n.vx *= .8; n.vy *= .8; n.x = Math.max(60, Math.min(W() - 220, n.x + n.vx)); n.y += n.vy;
+  }
+}
+function draw() {
+  for (const l of g.links) {
+    l.path.setAttribute("x1", l.s.x); l.path.setAttribute("y1", l.s.y);
+    l.path.setAttribute("x2", l.t.x); l.path.setAttribute("y2", l.t.y);
+    l.label.setAttribute("x", (l.s.x + l.t.x)/2 + 4); l.label.setAttribute("y", (l.s.y + l.t.y)/2 - 4);
+  }
+  for (const n of g.nodes) n.g.setAttribute("transform", `translate(${n.x},${n.y})`);
+}
+let steps = 0;
+(function loop() { tick(); draw(); if (++steps < 300) requestAnimationFrame(loop); })();
+
+let view = {x:0, y:0, k:1};
+const apply = () => root.setAttribute("transform", `translate(${view.x},${view.y}) scale(${view.k})`);
+svg.addEventListener("wheel", e => { e.preventDefault(); const f = e.deltaY < 0 ? 1.1 : 0.9; view.x = e.offsetX - (e.offsetX - view.x) * f; view.y = e.offsetY - (e.offsetY - view.y) * f; view.k *= f; apply(); }, {passive:false});
+let drag = null;
+svg.addEventListener("mousedown", e => drag = {x: e.clientX - view.x, y: e.clientY - view.y});
+window.addEventListener("mousemove", e => { if (drag) { view.x = e.clientX - drag.x; view.y = e.clientY - drag.y; apply(); } });
+window.addEventListener("mouseup", () => drag = null);
+svg.addEventListener("click", () => select(null));
+
+function esc(v) { return String(v).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+function fmt(v) { return Array.isArray(v) ? v.join(", ") : (typeof v === "object" ? Object.entries(v).map(([k,x]) => `${k}: ${Array.isArray(x)?x.join(", "):x}`).join("<br>") : esc(v)); }
+function select(n) {
+  g.nodes.forEach(m => m.g.classList.toggle("sel", m === n));
+  const d = document.getElementById("details");
+  if (!n) { d.innerHTML = '<p class="muted">Select an asset.</p>'; return; }
+  const peers = g.links.filter(l => l.source === n.id || l.target === n.id)
+    .map(l => `<tr><td>${l.source === n.id ? "to" : "from"} ${esc(l.source === n.id ? l.target : l.source)}</td><td>${esc(l.protocol)} - ${l.packets} pkts${l.risky ? " - <b style='color:var(--risk)'>write/program/control</b>" : ""}</td></tr>`).join("");
+  d.innerHTML = `<h1>${esc(n.label)}</h1><table>${Object.entries(n.details).map(([k,v]) => `<tr><td>${esc(k)}</td><td>${fmt(v)}</td></tr>`).join("")}</table><h1 style="margin-top:12px">Connections</h1><table>${peers}</table>`;
+}
+document.getElementById("q").addEventListener("input", e => {
+  const q = e.target.value.toLowerCase();
+  g.nodes.forEach(n => n.g.style.opacity = !q || JSON.stringify(n.details).toLowerCase().includes(q) ? 1 : .15);
+});
+</script>
+</body>
+</html>
